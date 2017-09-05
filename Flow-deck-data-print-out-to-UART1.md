@@ -13,8 +13,13 @@ index b1c4ce1..a73db97 100644
  #include "debug.h"
  #include "system.h"
  #include "log.h"
-@@ -253,12 +254,15 @@ static void InitRegisters()
+@@ -251,14 +252,22 @@ static void InitRegisters()
+   registerWrite(0x54, 0x00);
+ }
  
++static int accX = 0;
++static int accY = 0;
++
  static void pamotionTask(void *param)
  {
 +  DEBUG_PRINT("pamotionTask started!\n");
@@ -25,11 +30,13 @@ index b1c4ce1..a73db97 100644
      vTaskDelay(10);
  
      readMotion(&currentMotion);
-+    uart1Printf("deltaXY=%d,%d\r\n", currentMotion.deltaX, currentMotion.deltaY
++    accX += currentMotion.deltaX;
++    accY += currentMotion.deltaY;
++    uart1Printf("PosXY=\t%d\t%d\t%d\t%d\r\n", accX, accY, currentMotion.deltaX,
  
      // Flip motion information to comply with sensor mounting
      // (might need to be changed if mounted diffrently)
-@@ -314,6 +318,8 @@ static void pamotionInit()
+@@ -314,6 +323,8 @@ static void pamotionInit()
  {
    if (isInit) return;
  
