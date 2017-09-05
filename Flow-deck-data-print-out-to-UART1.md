@@ -1,5 +1,5 @@
 
-`
+```
 bitcraze@bitcraze-vm:~/projects/crazyflie-firmware$ git diff
 diff --git a/src/deck/drivers/src/flowdeck.c b/src/deck/drivers/src/flowdeck.c
 index b1c4ce1..a73db97 100644
@@ -67,4 +67,4 @@ index 5c4954b..c4e14cf 100644
  
      // check if range is feasible and push into the kalman filter
      // the sensor should not be able to measure >3 [m], and outliers typically
-`
+```
